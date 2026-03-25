@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breva Café — Fine Coffee & Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ LOADING SCREEN ░░ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-cup">
+        <div class="cup-body">
+          <div class="steam s1"></div>
+          <div class="steam s2"></div>
+          <div class="steam s3"></div>
+        </div>
+      </div>
+      <p class="loader-text">Brewing something special…</p>
+    </div>
+  </div>
+
+  <!-- ░░ TOAST ░░ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">☕</span>
+        <span class="logo-text">Breva<span class="logo-accent">Café</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+        <li><a href="#orders" class="nav-link" data-section="orders">My Orders</a></li>
+        <li><a href="#admin" class="nav-link" data-section="admin">Dashboard</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button class="cart-btn" id="cartBtn">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content reveal">
+      <div class="hero-eyebrow">
+        <span class="dot"></span> Now Serving • Downtown Location
+      </div>
+      <h1 class="hero-title">
+        The Coffee<br />
+        <em>Experience</em><br />
+        Reimagined
+      </h1>
+      <p class="hero-sub">Artisanal brews, handcrafted meals, and a warm corner that feels like home. Order ahead and skip the wait.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary ripple">
+          <span>Order Now</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#admin" class="btn btn-ghost">View Dashboard</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="4800">0</span><span class="stat-plus">+</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="48">0</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Years Serving</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="float-card fc1">
+          <span class="fc-emoji">☕</span>
+          <span class="fc-label">Espresso Blend</span>
+          <span class="fc-price">₹180</span>
+        </div>
+        <div class="float-card fc2">
+          <span class="fc-emoji">🎂</span>
+          <span class="fc-label">Chef's Special</span>
+          <span class="fc-price">₹340</span>
+        </div>
+        <div class="float-card fc3">
+          <span class="fc-emoji">⭐</span>
+          <span class="fc-label">4.9 Rating</span>
+          <span class="fc-price">2.1k reviews</span>
+        </div>
+        <div class="hero-big-emoji">☕</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░ MENU ░░ -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Our Menu</span>
+        <h2 class="section-title">Handcrafted With<br/><em>Love & Passion</em></h2>
+        <p class="section-sub">From first sip to last bite — every item made fresh, every day.</p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter reveal">
+        <button class="cat-btn active" data-cat="all">All Items</button>
+        <button class="cat-btn" data-cat="coffee">☕ Coffee</button>
+        <button class="cat-btn" data-cat="food">🍔 Food</button>
+        <button class="cat-btn" data-cat="desserts">🍰 Desserts</button>
+        <button class="cat-btn" data-cat="drinks">🥤 Drinks</button>
+      </div>
+
+      <!-- Skeleton Loaders -->
+      <div class="menu-grid skeleton-grid" id="skeletonGrid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menuGrid" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ░░ CART PANEL ░░ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <span class="empty-icon">🛒</span>
+        <p>Your cart is empty</p>
+        <small>Add items from the menu!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span>Subtotal</span><span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-total-row">
+        <span>GST (5%)</span><span id="cartGst">₹0</span>
+      </div>
+      <div class="cart-total-row total-final">
+        <span>Total</span><span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-block ripple" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ░░ CHECKOUT MODAL ░░ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="checkoutModal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <p>Fill in your details and we'll get right to it!</p>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" placeholder="John Doe" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" placeholder="+91 98765 43210" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea id="custAddress" placeholder="123, Street Name, City…" class="form-input" rows="3"></textarea>
+        </div>
+        <div class="order-summary-box">
+          <h4>Order Summary</h4>
+          <div id="modalOrderSummary"></div>
+          <div class="summary-total">
+            <span>Total</span><span id="modalTotal">₹0</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block ripple" id="placeOrderBtn">
+          <span id="placeOrderText">Place Order</span>
+          <div class="btn-spinner" id="btnSpinner" style="display:none"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ SUCCESS MODAL ░░ -->
+  <div class="modal-overlay" id="successOverlay">
+    <div class="modal modal-success" id="successModal">
+      <div class="success-animation">
+        <div class="success-circle">
+          <svg viewBox="0 0 52 52" class="checkmark">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <div id="confettiCanvas"></div>
+      </div>
+      <h3>Order Placed! 🎉</h3>
+      <p>Your order is being prepared. Estimated delivery: <strong>25–35 mins</strong></p>
+      <p class="order-id-text">Order ID: <strong id="successOrderId"></strong></p>
+      <button class="btn btn-primary ripple" id="successClose">Track Order</button>
+    </div>
+  </div>
+
+  <!-- ░░ MY ORDERS ░░ -->
+  <section id="orders" class="section orders-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">History</span>
+        <h2 class="section-title">Your <em>Orders</em></h2>
+        <p class="section-sub">Track all your past orders in one place.</p>
+      </div>
+      <div id="myOrdersList" class="orders-list"></div>
+    </div>
+  </section>
+
+  <!-- ░░ ADMIN DASHBOARD ░░ -->
+  <section id="admin" class="section admin-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Admin Panel</span>
+        <h2 class="section-title">Order <em>Dashboard</em></h2>
+        <p class="section-sub">Manage all incoming orders from here.</p>
+      </div>
+      <div class="admin-stats-row reveal">
+        <div class="admin-stat-card">
+          <div class="asc-icon">📦</div>
+          <div class="asc-data">
+            <span class="asc-num" id="statTotal">0</span>
+            <span class="asc-label">Total Orders</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="asc-icon">⏳</div>
+          <div class="asc-data">
+            <span class="asc-num" id="statPending">0</span>
+            <span class="asc-label">Pending</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="asc-icon">✅</div>
+          <div class="asc-data">
+            <span class="asc-num" id="statCompleted">0</span>
+            <span class="asc-label">Completed</span>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="asc-icon">💰</div>
+          <div class="asc-data">
+            <span class="asc-num" id="statRevenue">₹0</span>
+            <span class="asc-label">Revenue</span>
+          </div>
+        </div>
+      </div>
+      <div class="admin-toolbar reveal">
+        <input type="text" id="adminSearch" class="admin-search" placeholder="🔍  Search orders…" />
+        <select id="adminFilter" class="admin-filter">
+          <option value="all">All Orders</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="clearAllBtn">Clear All</button>
+      </div>
+      <div id="adminOrdersList" class="admin-orders-list"></div>
+    </div>
+  </section>
+
+  <!-- ░░ CONTACT ░░ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag">Find Us</span>
+          <h2 class="section-title">Come Say <em>Hello</em></h2>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div><strong>Address</strong><p>42, Koramangala 5th Block,<br/>Bengaluru – 560095</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🕐</span>
+            <div><strong>Hours</strong><p>Mon–Fri: 7am – 10pm<br/>Sat–Sun: 8am – 11pm</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <div><strong>Phone</strong><p>+91 98765 43210</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">✉️</span>
+            <div><strong>Email</strong><p>hello@brevacafe.in</p></div>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <div class="contact-form-card glass-card">
+            <h3>Send a Message</h3>
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" class="form-input" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" class="form-input" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea class="form-input" rows="4" placeholder="How can we help?"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block ripple" onclick="sendContactForm(this)">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-icon">☕</span><span class="logo-text">Breva<span class="logo-accent">Café</span></span></div>
+          <p>Crafting moments one cup at a time. Your neighborhood café since 2013.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">ig</a>
+            <a href="#" class="social-link">tw</a>
+            <a href="#" class="social-link">fb</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#menu">Menu</a>
+          <a href="#orders">My Orders</a>
+          <a href="#admin">Dashboard</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="#">Coffee & Espresso</a>
+          <a href="#">Gourmet Food</a>
+          <a href="#">Desserts</a>
+          <a href="#">Cold Drinks</a>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Get exclusive deals and new menu alerts.</p>
+          <div class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Enter email" />
+            <button class="btn btn-primary ripple">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 BrevaCafé. Crafted with ☕ and ♥</p>
+        <p>Privacy Policy · Terms · Accessibility</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
